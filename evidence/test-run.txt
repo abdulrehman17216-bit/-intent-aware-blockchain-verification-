@@ -1,0 +1,22 @@
+✔ matching transfer mines a receipt and changes the recipient balance exactly (7052.390621ms)
+✔ recipient mismatch is auditable and changes no token balance (302.547898ms)
+✔ approval is outside the supported operations (274.567982ms)
+✔ personal cap requires separate guardian consent (673.769125ms)
+✔ miner and nonce prevent reuse of a consumed authorization (566.514187ms)
+✔ expired attestations cannot execute or be newly recorded (518.31453ms)
+✔ fewer than four signatures and duplicate signers do not record (244.593033ms)
+✔ only enrolled verifier identities count and EIP-712 binds the chain (437.837427ms)
+✔ actual execution requires owner, exact amount and exact recipient (429.998343ms)
+✔ direct policy changes fail; quorum and delay apply; old approvals become stale (1388.708247ms)
+✔ threat registry blocks new and already-approved payments; audit still records BLOCK (902.230822ms)
+✔ hard limits override ML on the local EVM (374.659112ms)
+✔ synthetic model is deterministic and returns finite explanations (11.281326ms)
+✔ local web entry point returns a real on-chain receipt and rejects invalid form data (1043.24095ms)
+ℹ tests 14
+ℹ suites 0
+ℹ pass 14
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 15890.659485

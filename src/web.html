@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Intent Verification Lab</title>
+<style>
+*{box-sizing:border-box}body{background:#edf2fa;color:#101e35;font-family:system-ui;margin:0}header{background:#122747;color:white;padding:25px max(18px,calc((100% - 900px)/2))}header h1{font-size:clamp(24px,4vw,38px);margin:7px 0}header p{color:#c7d7ee;margin:6px 0}main{max-width:900px;padding:18px;margin:auto;display:grid;gap:12px}section{border:1px solid #d7e1ef;background:white;border-radius:12px;padding:16px}form{display:flex;gap:12px;align-items:end;flex-wrap:wrap}label{display:block;font-size:14px;font-weight:600}input,select,button{padding:9px;border:1px solid #a0b3cb;border-radius:6px;margin-top:5px;color:#142747;background:white}button{background:#134a8b;color:white;border:none;font-weight:700;cursor:pointer}button:disabled{opacity:.55}h2{margin:0 0 10px;font-size:19px}p{margin:6px 0 12px}dl{display:grid;grid-template-columns:minmax(105px,175px) 1fr;gap:8px;font-size:13px}dt{font-weight:600}dd{margin:0;overflow-wrap:anywhere;font-family:ui-monospace,monospace}#verdict{display:inline-block;padding:4px 10px;border-radius:16px;background:#dce7f6}.allow{color:#155e3d}.block{color:#8f1b18}.warn{color:#6d4900}small{color:#445a74}summary{cursor:pointer}#status{padding-top:10px}
+</style></head>
+<body><header><small style="color:#9fd3fd">LOCAL CHAIN 31337 · TEST TOKENS ONLY</small><h1>Intent Verification Lab</h1><p>Declare a transfer, verify it before execution, and inspect the on-chain result.</p></header>
+<main>
+<section><h2>1. Declare and check intent</h2><p>The lab uses an isolated local chain and pre-funded test accounts.</p>
+<form id="f"><label>Scenario<br><select id="scenario"><option value="allow">Matching transfer</option><option value="mismatch">Different recipient</option><option value="approval">Unsupported token approval</option><option value="step-up">Over cap (await guardian)</option><option value="step-up-approved">Over cap (guardian confirms)</option><option value="blocked-threat">Listed destination</option></select></label>
+<label>Amount (IDT)<br><input id="amount" type="number" min="1" max="500" value="40" required></label>
+<label>Personal cap (IDT)<br><input id="cap" type="number" min="1" max="500" value="100" required></label>
+<button id="run">Run on local chain</button></form><div id="status" role="status">Ready.</div></section>
+<section id="result" hidden><h2>2. Verdict and receipts</h2><strong id="verdict"></strong><p id="reason"></p><dl id="fields"></dl><details><summary>Model feature contributions and scores</summary><dl id="scores"></dl></details></section>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+$('scenario').onchange=()=>{
+ const key=$('scenario').value, fixed=key==='approval'||key==='blocked-threat';
+ $('amount').disabled=fixed; $('amount').value=key.startsWith('step-up')?150:40;
+};
+function rows(target,entries){
+ const els=[];for(const [k,v] of entries){const a=document.createElement('dt'),b=document.createElement('dd');a.textContent=k;b.textContent=v??'Not submitted';els.push(a,b);}$(target).replaceChildren(...els);
+}
+$('f').onsubmit=async e=>{
+ e.preventDefault();$('run').disabled=true;$('result').hidden=true;$('status').textContent='Checking intent and waiting for local receipts…';
+ try{
+ const res=await fetch('/api/scenario',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({scenario:$('scenario').value,amount:Number($('amount').value),personalMax:Number($('cap').value)})});
+ const data=await res.json();if(!res.ok)throw Error(data.error);
+ $('status').textContent='Local chain responded.';
+ $('verdict').textContent=data.verdict;
+ $('verdict').className=data.verdict==='ALLOW'?'allow':data.verdict==='BLOCK'?'block':'warn';
+ $('reason').textContent=data.explanation;
+ rows('fields',[['Execution status',data.executionStatus],['Verifier signatures',data.signatures],['Hybrid risk',data.riskBps+' / 10,000'],['Attestation block',data.ledgerBlock],['Attestation receipt',data.ledgerTx],['Attestation gas',data.attestationGas],['Guardian receipt',data.confirmationTx],['Execution receipt',data.executionTx],['Recipient balance',data.recipientBalanceBefore+' → '+data.recipientBalanceAfter+' IDT'],['Local workflow',data.workflowMs+' ms']]);
+ rows('scores',[...Object.entries(data.scores),...Object.entries(data.contributions)].map(([k,v])=>[k,Number(v).toFixed(4)]));
+ $('result').hidden=false;
+ }catch(err){$('status').textContent='Could not complete: '+err.message;}finally{$('run').disabled=false;}
+};
+</script></body></html>

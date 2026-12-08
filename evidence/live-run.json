@@ -1,0 +1,252 @@
+{
+  "network": "Local Ethereum-compatible EVM (Ganache)",
+  "chainId": 31337,
+  "contracts": {
+    "intent": "0x81f5F6aED9A1b19FA6D66ddf95b055FBbB717a9D",
+    "attestations": "0xE7C8dFAdde4A401E00D348Eef668dC6A668CbD01",
+    "guard": "0x3aEF8F8c50264f98e823A2cf643f4E30B736eCa4",
+    "governance": "0x9996F0c31082465da7eA1A08453F4f6c7f2B9335"
+  },
+  "cases": {
+    "allow": {
+      "verdict": "ALLOW",
+      "riskBps": 238,
+      "reason": "Declared intent matches; local transfer preflight passed.",
+      "scores": {
+        "rule": 0,
+        "simulation": 0,
+        "model": 0.05953879614539204
+      },
+      "contributions": {
+        "amount / organizational scale": 0.1501957739536385,
+        "recipient differs": 0,
+        "unsupported operation": 0,
+        "listed destination": 0,
+        "chain preflight failed": 0
+      },
+      "explanation": "Declared intent matches; local transfer preflight passed.",
+      "verdictCode": 0,
+      "label": "ALLOW",
+      "chainId": 31337,
+      "proposalHash": "0x5c2eff4aeaeb6cf4b3a94c2a644fb1b668e3b097c91c38a4604c9a34e011531c",
+      "executionStatus": "MINED",
+      "digest": "0xd06969854eb0abd7d38cec0956ecaf4705a60149fa0ba1df7823fa7beb116ac6",
+      "signatures": 4,
+      "preview": {
+        "ownerCreditAfter": "4960",
+        "recipientBalanceAfter": "40"
+      },
+      "preflightMs": 117.8,
+      "workflowMs": 413.2,
+      "recipientBalanceBefore": "0",
+      "recipientBalanceAfter": "40",
+      "anchorTx": "0x95bda0e0bb8df76d54382e67739c69ec8b81161ff10274d4c14aaa8512c0a961",
+      "ledgerTx": "0x8ba0ec273abebd967de754e1e03be1e48315076bd34205a944ff6f2636eabb9e",
+      "ledgerBlock": 12,
+      "attestationGas": "98648",
+      "confirmationTx": null,
+      "executionTx": "0xe7efc2e43e83e6f7542116c5c2df453903bb80eddf0a8e9b5151cdf20c59e40e",
+      "executionBlock": 13,
+      "executionGas": "120556"
+    },
+    "mismatch": {
+      "verdict": "BLOCK",
+      "riskBps": 6663,
+      "reason": "Recipient does not match the intent.",
+      "scores": {
+        "rule": 1,
+        "simulation": 0,
+        "model": 0.6657647752660732
+      },
+      "contributions": {
+        "amount / organizational scale": 0.1501957739536385,
+        "recipient differs": 3.4488336683058805,
+        "unsupported operation": 0,
+        "listed destination": 0,
+        "chain preflight failed": 0
+      },
+      "explanation": "Recipient does not match the intent.",
+      "verdictCode": 2,
+      "label": "BLOCK",
+      "chainId": 31337,
+      "proposalHash": "0xe8fba724a91d52c40b9c6a226e7106a27f7bbc3689cec42000e212e99daa21ff",
+      "executionStatus": "BLOCKED",
+      "digest": "0x9fde5d47a29fef1abef62e3322dbe60750eb88940ce15a3eb5c29111542a44b5",
+      "signatures": 4,
+      "preview": {
+        "ownerCreditAfter": "4920",
+        "recipientBalanceAfter": "40"
+      },
+      "preflightMs": 105.2,
+      "workflowMs": 225.5,
+      "recipientBalanceBefore": "0",
+      "recipientBalanceAfter": "0",
+      "anchorTx": "0xfc86f91981db64ee0f96e86c5758743aa9f428d75c7f7b3d7560f506e299cb69",
+      "ledgerTx": "0x6508cfb9dc455077a212ffbf0c45c7989ccff373d0a4f7fef24d41d67f288c54",
+      "ledgerBlock": 15,
+      "attestationGas": "98672",
+      "confirmationTx": null,
+      "executionTx": null,
+      "executionBlock": null,
+      "executionGas": null
+    },
+    "approval": {
+      "verdict": "BLOCK",
+      "riskBps": 9560,
+      "reason": "Operation is not an allowed token transfer.",
+      "scores": {
+        "rule": 1,
+        "simulation": 1,
+        "model": 0.8898854609015036
+      },
+      "contributions": {
+        "amount / organizational scale": 0.1501957739536385,
+        "recipient differs": 0,
+        "unsupported operation": 1.6376630376278336,
+        "listed destination": 0,
+        "chain preflight failed": 3.2116508938272537
+      },
+      "explanation": "Operation is not an allowed token transfer.",
+      "verdictCode": 2,
+      "label": "BLOCK",
+      "chainId": 31337,
+      "proposalHash": "0x81b1f94fb3816f646d80b8781150386d84a1b16b6653fe4e83b45c619c2afbc7",
+      "executionStatus": "BLOCKED",
+      "digest": "0x8d97da8e4e92b58d4ca111ba183c70c471dc48525bc8a1239d7811aea8316cb9",
+      "signatures": 4,
+      "preview": null,
+      "preflightMs": 60.2,
+      "workflowMs": 171.4,
+      "recipientBalanceBefore": "40",
+      "recipientBalanceAfter": "40",
+      "anchorTx": "0x31119fde555686e09c3cfbeecde5f950602c5a64a37cb05e04aa5f6758a96451",
+      "ledgerTx": "0x0c896faf6e78f370e3d57af0878a63f69daf79a79e3f4ae59885dfeaed002d64",
+      "ledgerBlock": 17,
+      "attestationGas": "98662",
+      "confirmationTx": null,
+      "executionTx": null,
+      "executionBlock": null,
+      "executionGas": null
+    },
+    "step-up": {
+      "verdict": "STEP-UP",
+      "riskBps": 2829,
+      "reason": "Amount exceeds the personal cap; guardian confirmation is required.",
+      "scores": {
+        "rule": 0.62,
+        "simulation": 0,
+        "model": 0.08732812222120954
+      },
+      "contributions": {
+        "amount / organizational scale": 0.5632341523261444,
+        "recipient differs": 0,
+        "unsupported operation": 0,
+        "listed destination": 0,
+        "chain preflight failed": 0
+      },
+      "explanation": "Amount exceeds the personal cap; guardian confirmation is required.",
+      "verdictCode": 1,
+      "label": "STEP-UP",
+      "chainId": 31337,
+      "proposalHash": "0x250bbcf227a38942759839b9c6e0471d6b69368ac8afabbfe96e64e7ca85f418",
+      "executionStatus": "AWAITING_GUARDIAN",
+      "digest": "0xf935dce6effe8d445f69202e8b6f2e8cdaf857a4dd67072275c823e6910de354",
+      "signatures": 4,
+      "preview": {
+        "ownerCreditAfter": "4810",
+        "recipientBalanceAfter": "190"
+      },
+      "preflightMs": 72.2,
+      "workflowMs": 206.3,
+      "recipientBalanceBefore": "40",
+      "recipientBalanceAfter": "40",
+      "anchorTx": "0x9205bc08f2a4b195245e0bea675c1da4b9cd34d131ebe615783189c24fc1f824",
+      "ledgerTx": "0xa754ffa118e19090c84ee7d385d985dd490b0cb27153959392e1428b7ab8e317",
+      "ledgerBlock": 19,
+      "attestationGas": "98652",
+      "confirmationTx": null,
+      "executionTx": null,
+      "executionBlock": null,
+      "executionGas": null
+    },
+    "step-up-approved": {
+      "verdict": "STEP-UP",
+      "riskBps": 2829,
+      "reason": "Amount exceeds the personal cap; guardian confirmation is required.",
+      "scores": {
+        "rule": 0.62,
+        "simulation": 0,
+        "model": 0.08732812222120954
+      },
+      "contributions": {
+        "amount / organizational scale": 0.5632341523261444,
+        "recipient differs": 0,
+        "unsupported operation": 0,
+        "listed destination": 0,
+        "chain preflight failed": 0
+      },
+      "explanation": "Amount exceeds the personal cap; guardian confirmation is required.",
+      "verdictCode": 1,
+      "label": "STEP-UP",
+      "chainId": 31337,
+      "proposalHash": "0x250bbcf227a38942759839b9c6e0471d6b69368ac8afabbfe96e64e7ca85f418",
+      "executionStatus": "MINED",
+      "digest": "0x873c9e9cacc2e0f40e4886aa45c04107394c190c131575a18d2de348ca768a7c",
+      "signatures": 4,
+      "preview": {
+        "ownerCreditAfter": "4810",
+        "recipientBalanceAfter": "190"
+      },
+      "preflightMs": 69.2,
+      "workflowMs": 378.4,
+      "recipientBalanceBefore": "40",
+      "recipientBalanceAfter": "190",
+      "anchorTx": "0x88154898e5eda9d68dbf00c959cf6bdbe5415aec3ff6b9f1423b2df907ae6736",
+      "ledgerTx": "0xce2b62edf43bd9208ad2f4d961a0af22de95256fe406df3804c739e980c186e6",
+      "ledgerBlock": 21,
+      "attestationGas": "98718",
+      "confirmationTx": "0x9a7f5c551ecbc81ea02c48ad8707bc0a1d258bbce8a6c9f6006ab655cd5cf8ed",
+      "executionTx": "0x606a4e1243ee65a9115481dd033064edcb018f8bda58dbc7735f369a6afc3c5a",
+      "executionBlock": 23,
+      "executionGas": "91009"
+    },
+    "blocked-threat": {
+      "verdict": "BLOCK",
+      "riskBps": 9470,
+      "reason": "Recipient is listed in the threat registry.",
+      "scores": {
+        "rule": 1,
+        "simulation": 1,
+        "model": 0.8675236602959363
+      },
+      "contributions": {
+        "amount / organizational scale": 0.1501957739536385,
+        "recipient differs": 0,
+        "unsupported operation": 0,
+        "listed destination": 1.4273300917398342,
+        "chain preflight failed": 3.2116508938272537
+      },
+      "explanation": "Recipient is listed in the threat registry.",
+      "verdictCode": 2,
+      "label": "BLOCK",
+      "chainId": 31337,
+      "proposalHash": "0xd0611311f82b676b6f7a97dbf41f7d56874fefbf46748e94909cac933d0ee9b1",
+      "executionStatus": "BLOCKED",
+      "digest": "0x950c04cfea530fd69660fe4945adc7488ab51d0c4f08480e28221f45b7189ae3",
+      "signatures": 4,
+      "preview": null,
+      "preflightMs": 71.9,
+      "workflowMs": 170.2,
+      "recipientBalanceBefore": "0",
+      "recipientBalanceAfter": "0",
+      "anchorTx": "0x1dc3ca3718797bc2d448dbd28de95b802d29c2eb757d8fa072597498e943ff69",
+      "ledgerTx": "0x8bd236ddaf8e41012c254c0cf4de7996e3daa35a9b113f372247dbdb3825b340",
+      "ledgerBlock": 29,
+      "attestationGas": "98640",
+      "confirmationTx": null,
+      "executionTx": null,
+      "executionBlock": null,
+      "executionGas": null
+    }
+  }
+}

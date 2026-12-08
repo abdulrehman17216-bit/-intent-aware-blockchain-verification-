@@ -1,0 +1,53 @@
+{
+  "scope": "New synthetic benchmark only; not the historical report experiment and not real-world effectiveness.",
+  "model": "synthetic-logistic-v1",
+  "modelHash": "0x9defb007069dd87b60d7804d34e42d46c2c7e8834590612896b52feed76f1fbd",
+  "fitCount": 2200,
+  "fitSeed": 20261208,
+  "testCount": 1200,
+  "testSeed": 20261209,
+  "flagDefinition": "BLOCK or STEP-UP",
+  "results": {
+    "baseline": {
+      "tp": 0,
+      "tn": 1036,
+      "fp": 0,
+      "fn": 164,
+      "precision": 0,
+      "recall": 0,
+      "f1": 0,
+      "fpr": 0
+    },
+    "ruleOnly": {
+      "tp": 161,
+      "tn": 1036,
+      "fp": 0,
+      "fn": 3,
+      "precision": 1,
+      "recall": 0.9817073170731707,
+      "f1": 0.9907692307692307,
+      "fpr": 0
+    },
+    "mlOnly": {
+      "tp": 133,
+      "tn": 1036,
+      "fp": 0,
+      "fn": 31,
+      "precision": 1,
+      "recall": 0.8109756097560976,
+      "f1": 0.8956228956228957,
+      "fpr": 0
+    },
+    "hybrid": {
+      "tp": 161,
+      "tn": 1036,
+      "fp": 0,
+      "fn": 3,
+      "precision": 1,
+      "recall": 0.9817073170731707,
+      "f1": 0.9907692307692307,
+      "fpr": 0
+    }
+  },
+  "hybridAuc": 0.9991789481118749
+}

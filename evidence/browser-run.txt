@@ -1,0 +1,4 @@
+allow ALLOW MINED
+step-up STEP-UP AWAITING_GUARDIAN
+step-up-approved STEP-UP MINED
+mismatch BLOCK BLOCKED

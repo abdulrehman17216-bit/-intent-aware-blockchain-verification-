@@ -1,7 +1,9 @@
-# Copy into the final report after the GitHub repository is verified
+# Submission and evaluation notes
 
-**Source code repository:** [paste the verified GitHub repository URL here]
+**Source repository:** https://github.com/abdulrehman17216-bit/-intent-aware-blockchain-verification-
 
-**Implementation artifact.** The repository contains a standalone Python classroom simulation of intent validation and policy decisions. It demonstrates matching intent, recipient/asset mismatches, and explicit STEP-UP when the amount exceeds the declared cap. The figures for the historical experiment in Section 7.5 are separate; this artifact does not reproduce those metrics, deploy smart contracts, or evaluate live blockchain traffic.
+The current implementation runs the full guarded-transfer workflow on a local EVM development chain. Solidity contracts deploy and execute there; mined receipts and balance changes are included in the demo evidence. It is not a public/mainnet or production deployment. The seven verifier identities share one sandbox process and do not constitute a PBFT network.
 
-**Submission checks:** Confirm whether the assignment permits the simulation scope before representing it as the complete project. Verify instructor access, add the actual repository URL to the final report, and submit both the source ZIP and repository URL in the LMS.
+The archived historical figures in the technical report were not reproduced. Use `evidence/live-run.json` for the local deployment/run, `evidence/test-run.txt` for automated functional tests, and `evidence/synthetic-evaluation.json` for the separate seeded benchmark. Its hybrid and rule-only variants have equal flag rates on this split. The runnable prototype demonstrates exact test-token transfer enforcement, not arbitrary smart-contract execution or general transaction/fraud coverage.
+
+Download the matching full source-code ZIP and submit it and the repository URL through the LMS. Submit the revised report separately wherever the course requires it; it contains student details and is not included in the public repository.
