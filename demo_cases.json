@@ -1,0 +1,142 @@
+[
+  {
+    "id": "D1",
+    "title": "Matching transfer",
+    "intent": {
+      "recipient": "DEMO_A",
+      "asset": "DEMO_TOKEN",
+      "cap": "50"
+    },
+    "effect": {
+      "recipient": "DEMO_A",
+      "asset": "DEMO_TOKEN",
+      "amount": "25"
+    },
+    "scores": [
+      0.1,
+      0.1,
+      0.1
+    ],
+    "expected": "ALLOW"
+  },
+  {
+    "id": "D2",
+    "title": "Recipient mismatch",
+    "intent": {
+      "recipient": "DEMO_A",
+      "asset": "DEMO_TOKEN",
+      "cap": "50"
+    },
+    "effect": {
+      "recipient": "DEMO_B",
+      "asset": "DEMO_TOKEN",
+      "amount": "25"
+    },
+    "scores": [
+      0.1,
+      0.1,
+      0.1
+    ],
+    "expected": "BLOCK"
+  },
+  {
+    "id": "D3",
+    "title": "Declared cap exceeded",
+    "intent": {
+      "recipient": "DEMO_A",
+      "asset": "DEMO_TOKEN",
+      "cap": "50"
+    },
+    "effect": {
+      "recipient": "DEMO_A",
+      "asset": "DEMO_TOKEN",
+      "amount": "51"
+    },
+    "scores": [
+      0,
+      0,
+      0
+    ],
+    "expected": "STEP-UP"
+  },
+  {
+    "id": "D4",
+    "title": "Different asset",
+    "intent": {
+      "recipient": "DEMO_A",
+      "asset": "DEMO_TOKEN",
+      "cap": "50"
+    },
+    "effect": {
+      "recipient": "DEMO_A",
+      "asset": "OTHER_TOKEN",
+      "amount": "25"
+    },
+    "scores": [
+      0,
+      0,
+      0
+    ],
+    "expected": "BLOCK"
+  },
+  {
+    "id": "D5",
+    "title": "Medium combined risk",
+    "intent": {
+      "recipient": "DEMO_A",
+      "asset": "DEMO_TOKEN",
+      "cap": "50"
+    },
+    "effect": {
+      "recipient": "DEMO_A",
+      "asset": "DEMO_TOKEN",
+      "amount": "25"
+    },
+    "scores": [
+      0.6,
+      0.6,
+      0.6
+    ],
+    "expected": "STEP-UP"
+  },
+  {
+    "id": "D6",
+    "title": "High combined risk",
+    "intent": {
+      "recipient": "DEMO_A",
+      "asset": "DEMO_TOKEN",
+      "cap": "50"
+    },
+    "effect": {
+      "recipient": "DEMO_A",
+      "asset": "DEMO_TOKEN",
+      "amount": "25"
+    },
+    "scores": [
+      0.9,
+      0.9,
+      0.9
+    ],
+    "expected": "BLOCK"
+  },
+  {
+    "id": "D7",
+    "title": "Amount equals declared cap",
+    "intent": {
+      "recipient": "DEMO_A",
+      "asset": "DEMO_TOKEN",
+      "cap": "50"
+    },
+    "effect": {
+      "recipient": "DEMO_A",
+      "asset": "DEMO_TOKEN",
+      "amount": "50"
+    },
+    "scores": [
+      0,
+      0,
+      0
+    ],
+    "expected": "ALLOW"
+  }
+]

@@ -1,0 +1,79 @@
+[
+  {
+    "id": "D1",
+    "title": "Matching transfer",
+    "expected": "ALLOW",
+    "verdict": "ALLOW",
+    "score": 0.1,
+    "reasons": [
+      "Declared constraints matched and simulated risk stayed below threshold"
+    ],
+    "fingerprint": "765e045b6fa44d275899f99a187dd76bfde3d8478ea558ce38ce87fe7df3b0ec"
+  },
+  {
+    "id": "D2",
+    "title": "Recipient mismatch",
+    "expected": "BLOCK",
+    "verdict": "BLOCK",
+    "score": 0.1,
+    "reasons": [
+      "Recipient is outside declared intent"
+    ],
+    "fingerprint": "ed9c7d1fa317b9bd19a862d147f97ee49ba8f37f74e441939e3cec8c667abcbc"
+  },
+  {
+    "id": "D3",
+    "title": "Declared cap exceeded",
+    "expected": "STEP-UP",
+    "verdict": "STEP-UP",
+    "score": 0.0,
+    "reasons": [
+      "Declared amount cap exceeded"
+    ],
+    "fingerprint": "5152cf458cdc8ec32340fe3ee2438b6ccb15a2d0e673737fabd585c1c8b3a35d"
+  },
+  {
+    "id": "D4",
+    "title": "Different asset",
+    "expected": "BLOCK",
+    "verdict": "BLOCK",
+    "score": 0.0,
+    "reasons": [
+      "Asset is outside declared intent"
+    ],
+    "fingerprint": "d0fe4712863ecffa5a31e4c020a17d5ddf9c8b46d08cc1c148c1645c6f1fba9a"
+  },
+  {
+    "id": "D5",
+    "title": "Medium combined risk",
+    "expected": "STEP-UP",
+    "verdict": "STEP-UP",
+    "score": 0.6,
+    "reasons": [
+      "Combined risk requires extra confirmation"
+    ],
+    "fingerprint": "dca80b9861a206ac968167590423d354b33b532c57736a7f9f8699d51a2ba562"
+  },
+  {
+    "id": "D6",
+    "title": "High combined risk",
+    "expected": "BLOCK",
+    "verdict": "BLOCK",
+    "score": 0.9,
+    "reasons": [
+      "Combined risk reached the block threshold"
+    ],
+    "fingerprint": "037172c906155c49a5158076ac32c7b83a5633121b6a0ff906fe79f890197ab7"
+  },
+  {
+    "id": "D7",
+    "title": "Amount equals declared cap",
+    "expected": "ALLOW",
+    "verdict": "ALLOW",
+    "score": 0.0,
+    "reasons": [
+      "Declared constraints matched and simulated risk stayed below threshold"
+    ],
+    "fingerprint": "de473bcb132398fa97d0671994c79b8c7f98313655485aea4083b70fcb6c2dbd"
+  }
+]

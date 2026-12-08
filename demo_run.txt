@@ -1,0 +1,16 @@
+D1 | Matching transfer: ALLOW (risk 0.100)
+  Declared constraints matched and simulated risk stayed below threshold
+D2 | Recipient mismatch: BLOCK (risk 0.100)
+  Recipient is outside declared intent
+D3 | Declared cap exceeded: STEP-UP (risk 0.000)
+  Declared amount cap exceeded
+D4 | Different asset: BLOCK (risk 0.000)
+  Asset is outside declared intent
+D5 | Medium combined risk: STEP-UP (risk 0.600)
+  Combined risk requires extra confirmation
+D6 | High combined risk: BLOCK (risk 0.900)
+  Combined risk reached the block threshold
+D7 | Amount equals declared cap: ALLOW (risk 0.000)
+  Declared constraints matched and simulated risk stayed below threshold
+
+Scenario checks: 7/7 matched expected verdicts.
